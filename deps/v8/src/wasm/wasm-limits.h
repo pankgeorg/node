@@ -23,7 +23,7 @@ namespace v8::internal::wasm {
 // The spec limits are defined in
 // https://webassembly.github.io/spec/js-api/index.html#limits.
 constexpr size_t kSpecMaxMemory32Pages = 65'536;  // 4GB
-constexpr size_t kSpecMaxMemory64Pages = 262'144;  // 16GB
+constexpr size_t kSpecMaxMemory64Pages = 2'097'152;  // 128GB
 
 // The following limits are imposed by V8 on WebAssembly modules.
 // The limits are agreed upon with other engines for consistency.
@@ -45,7 +45,7 @@ constexpr size_t kV8MaxWasmMemory32Pages = kSystemPointerSize == 4
                                                : 65'536;  // = 4 GiB
 constexpr size_t kV8MaxWasmMemory64Pages = kSystemPointerSize == 4
                                                ? 32'767    // = 2 GiB - 64Kib
-                                               : 262'144;  // = 16 GiB
+                                               : 2'097'152;  // = 128 GiB
 constexpr size_t kV8MaxWasmStringSize = 100'000;
 constexpr size_t kV8MaxWasmModuleSize = 1024 * 1024 * 1024;  // = 1 GiB
 constexpr size_t kV8MaxWasmFunctionSize = 7'654'321;
